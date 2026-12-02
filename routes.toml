@@ -1,0 +1,13 @@
+# Each route is: a Gmail search -> a Discord webhook.
+# Secrets are NOT stored here, only the names of the env vars that hold them.
+#
+# Gmail credentials come from GMAIL_<ACCOUNT>_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN,
+# where <ACCOUNT> is `account` upper-cased (account = "ptt" -> GMAIL_PTT_*).
+
+[[routes]]
+name = "radio-station"
+account = "ptt"
+query = "(from:noreply@creators.spotify.com OR from:no_reply@spotify.com) removed"
+webhook_env = "DISCORD_WEBHOOK_RADIO_STATION"
+# Optional: ping a role on every alert (right-click the role in Discord with Developer Mode on -> Copy Role ID).
+# mention_role_id = "123456789012345678"

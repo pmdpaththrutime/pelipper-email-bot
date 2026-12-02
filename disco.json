@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "services": {
+    "bot": {
+      "type": "cron",
+      "schedule": "*/5 * * * *",
+      "command": "python -m bot.main",
+      "volumes": [{ "name": "bot-data", "destinationPath": "/data" }]
+    }
+  }
+}
